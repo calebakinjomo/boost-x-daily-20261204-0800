@@ -39,7 +39,11 @@ if (
   console.error('POSTS.json must be a JSON object with a "posts" list.');
   process.exit(1);
 }
-const posts = (parsed as { posts: unknown[] }).posts;
+// A trailing slash is cosmetic: an address with one names the same post
+// as the same address without it, so strip it before checking the list.
+const posts = (parsed as { posts: unknown[] }).posts.map((post) =>
+  typeof post === 'string' ? post.replace(/\/+$/, '') : post,
+);
 if (posts.length > 4) {
   console.error('POSTS.json lists more than the 4 posts the bounty allows.');
   process.exit(1);
